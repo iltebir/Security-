@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>SY0-701 Practice</title>
+<meta name="description" content="606 practice questions for the CompTIA Security+ SY0-701 exam">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0E14">
+
+<!-- iOS PWA support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SY0-701">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <!-- ===== HOME SCREEN ===== -->
+  <section id="screen-home" class="screen">
+    <header class="home-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
+          <path d="M256 72 L392 122 V246 C392 336 336 404 256 440 C176 404 120 336 120 246 V122 Z" fill="none" stroke="currentColor" stroke-width="26"/>
+          <path d="M188 258 L235 305 L328 200" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>SY0-701</h1>
+          <p class="brand-sub">Security+ practice bank</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="stat-ring-row">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120" class="ring">
+          <circle cx="60" cy="60" r="52" class="ring-track"/>
+          <circle cx="60" cy="60" r="52" class="ring-fill" id="ring-fill"/>
+        </svg>
+        <div class="ring-center">
+          <span id="ring-pct">0%</span>
+          <small>mastered</small>
+        </div>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="dot dot-mastered"></span><span>Mastered</span><b id="stat-mastered">0</b></div>
+        <div class="stat-row"><span class="dot dot-seen"></span><span>Seen, not mastered</span><b id="stat-seen">0</b></div>
+        <div class="stat-row"><span class="dot dot-new"></span><span>Not attempted</span><b id="stat-new">606</b></div>
+        <div class="stat-row"><span class="dot dot-flag"></span><span>Flagged</span><b id="stat-flagged">0</b></div>
+      </div>
+    </div>
+
+    <button id="btn-exam" class="menu-btn exam">
+      <span class="menu-btn-title">Start exam simulation</span>
+      <span class="menu-btn-sub">90 questions &middot; 90 minute timer &middot; scored at the end</span>
+    </button>
+
+    <div class="menu">
+      <button class="menu-btn primary" data-mode="continue">
+        <span class="menu-btn-title">Continue practicing</span>
+        <span class="menu-btn-sub" id="continue-sub">Start from question 1</span>
+      </button>
+      <button class="menu-btn" data-mode="random">
+        <span class="menu-btn-title">Random mix</span>
+        <span class="menu-btn-sub">Shuffled, all 606 questions</span>
+      </button>
+      <button class="menu-btn" data-mode="missed">
+        <span class="menu-btn-title">Review missed</span>
+        <span class="menu-btn-sub" id="missed-sub">0 questions to review</span>
+      </button>
+      <button class="menu-btn" data-mode="flagged">
+        <span class="menu-btn-title">Flagged questions</span>
+        <span class="menu-btn-sub" id="flagged-sub">0 flagged</span>
+      </button>
+      <button class="menu-btn" data-mode="sequential">
+        <span class="menu-btn-title">Sequential, from Q1</span>
+        <span class="menu-btn-sub">Work straight through the bank</span>
+      </button>
+    </div>
+
+    <h2 class="section-title">Study by domain</h2>
+    <div class="menu" id="domain-menu"></div>
+
+    <button id="btn-reset" class="text-btn danger">Reset all progress</button>
+    <p class="footnote">606 questions &middot; offline, all data stays on this device</p>
+  </section>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <section id="screen-quiz" class="screen hidden">
+    <header class="quiz-header">
+      <button id="btn-exit" class="icon-btn" aria-label="Back to home">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <button id="btn-flag" class="icon-btn" aria-label="Flag this question">
+        <svg viewBox="0 0 24 24"><path d="M6 3v18M6 4h11l-3 4 3 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <div class="quiz-meta">
+      <span id="q-counter">Question 1 of 606</span>
+      <span id="exam-timer" class="pill timer hidden">90:00</span>
+      <span id="q-multi" class="pill hidden">Choose two</span>
+    </div>
+
+    <div class="quiz-body">
+      <p id="q-text" class="q-text"></p>
+      <div id="q-options" class="options"></div>
+
+      <div id="feedback" class="feedback hidden">
+        <div id="feedback-banner" class="feedback-banner"></div>
+        <p id="feedback-explanation" class="feedback-explanation hidden"></p>
+      </div>
+    </div>
+
+    <footer class="quiz-footer">
+      <button id="btn-submit" class="menu-btn primary" disabled>Check answer</button>
+      <button id="btn-next" class="menu-btn primary hidden">Next question</button>
+    </footer>
+  </section>
+
+  <!-- ===== EXAM RESULTS SCREEN ===== -->
+  <section id="screen-exam-result" class="screen hidden">
+    <div class="done-wrap exam-result">
+      <div id="exam-verdict" class="exam-verdict">PASS</div>
+      <p id="exam-score" class="exam-score-line"></p>
+      <div id="exam-domain-breakdown" class="exam-breakdown"></div>
+      <p class="exam-disclaimer">Indicative only &mdash; not an official CompTIA score.</p>
+      <button id="btn-exam-home" class="menu-btn primary">Back to overview</button>
+    </div>
+  </section>
+
+  <!-- ===== END OF SET SCREEN ===== -->
+  <section id="screen-done" class="screen hidden">
+    <div class="done-wrap">
+      <svg class="brand-mark large" viewBox="0 0 512 512" aria-hidden="true">
+        <path d="M256 72 L392 122 V246 C392 336 336 404 256 440 C176 404 120 336 120 246 V122 Z" fill="none" stroke="currentColor" stroke-width="20"/>
+        <path d="M188 258 L235 305 L328 200" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>Set complete</h2>
+      <p id="done-summary" class="done-summary"></p>
+      <button id="btn-done-home" class="menu-btn primary">Back to overview</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
